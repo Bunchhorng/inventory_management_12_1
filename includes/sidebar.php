@@ -284,12 +284,8 @@ body {
 
                 <div class="collapse" id="productMenu">
                     <div class="submenu">
-                        <a href="#" class="nav-link">
+                        <a href="/../php_12_1_b202_v2/inventory_management/product/index.php" class="nav-link">
                             All Products
-                        </a>
-
-                        <a href="#" class="nav-link">
-                            Add Product
                         </a>
 
                         <a href="/../php_12_1_b202_v2/inventory_management/categories/index.php" class="nav-link">

@@ -1,5 +1,24 @@
 <?php
 include __DIR__ . '/../includes/auth_check.php';
+include __DIR__ .'/../config/database.php';
+
+$conn = connect_db();
+if($_SERVER['REQUEST_METHOD']==="POST"){
+    $categoryName = trim($_POST['name']??"");
+
+    $sql = "INSERT INTO categories(name) VALUES(?)";
+
+    $stmt = mysqli_prepare($conn, $sql);
+    mysqli_stmt_bind_param($stmt, 's', $categoryName);
+    mysqli_stmt_execute($stmt);
+
+    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
+
+    header("Location: /php_12_1_b202_v2/inventory_management/categories/index.php");
+    exit();
+}
+
 include __DIR__ . '/../includes/sidebar.php';
 ?>
 
@@ -317,7 +336,7 @@ include __DIR__ . '/../includes/sidebar.php';
 
         </div>
 
-        <form action="store.php" method="POST">
+        <form method="POST">
 
             <!-- Form Body -->
             <div class="category-form-body">

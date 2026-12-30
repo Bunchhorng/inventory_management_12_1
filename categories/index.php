@@ -1,40 +1,25 @@
 <?php
 include __DIR__ . '/../includes/auth_check.php';
+include __DIR__ . '/../config/database.php';
+// Static data
+$conn = connect_db();
+
+$sql = "SELECT * FROM categories";
+
+$stmt = mysqli_prepare($conn, $sql);
+
+mysqli_stmt_execute($stmt);
+
+$result = mysqli_stmt_get_result($stmt);
+
+$categories = mysqli_fetch_all($result, MYSQLI_ASSOC);
+
+mysqli_stmt_close($stmt);
+mysqli_close($conn);
+
+
 include __DIR__ . '/../includes/sidebar.php';
 
-// Static data
-$categories = [
-    [
-        'id' => 1,
-        'name' => 'Electronics',
-        'created_at' => '2026-12-12',
-        'updated_at' => '2026-12-12'
-    ],
-    [
-        'id' => 2,
-        'name' => 'Accessories',
-        'created_at' => '2026-12-12',
-        'updated_at' => '2026-12-12'
-    ],
-    [
-        'id' => 3,
-        'name' => 'Office Supplies',
-        'created_at' => '2026-12-12',
-        'updated_at' => '2026-12-12'
-    ],
-    [
-        'id' => 4,
-        'name' => 'Furniture',
-        'created_at' => '2026-12-12',
-        'updated_at' => '2026-12-12'
-    ],
-    [
-        'id' => 5,
-        'name' => 'Mobile Phones',
-        'created_at' => '2026-12-12',
-        'updated_at' => '2026-12-12'
-    ]
-];
 ?>
 
 <style>
@@ -367,7 +352,7 @@ $categories = [
                                 <td>
                                     <div class="category-actions">
 
-                                        <a href="edit.php?id=<?= (int) $category['id'] ?>"
+                                        <a href="update.php?id=<?= (int) $category['id'] ?>"
                                            class="category-action-btn category-edit"
                                            title="Edit Category"
                                            aria-label="Edit Category">
@@ -379,10 +364,9 @@ $categories = [
                                         <a href="delete.php?id=<?= (int) $category['id'] ?>"
                                            class="category-action-btn category-delete"
                                            title="Delete Category"
-                                           aria-label="Delete Category">
-
+                                           aria-label="Delete Category"
+                                           onclick="return confirm('Are you sure to delete  <?= $category['name'] ?>?')">
                                             <i class="bi bi-trash3"></i>
-
                                         </a>
 
                                     </div>
