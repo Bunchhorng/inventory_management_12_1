@@ -438,7 +438,7 @@ include __DIR__ . '/../includes/sidebar.php';
                         <div class="product-actions">
 
                             <a
-                                href="edit.php?id=<?= (int) $product['id'] ?>"
+                                href="update.php?id=<?= (int) $product['id'] ?>"
                                 class="product-action-btn product-edit"
                             >
                                 <i class="bi bi-pencil-square"></i>
